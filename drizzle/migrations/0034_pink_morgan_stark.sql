@@ -1,0 +1,2 @@
+ALTER TABLE "settings" ALTER COLUMN "support_email" SET DEFAULT 'supportglobalconsumerscoins@gmail.com';--> statement-breakpoint
+ALTER TABLE "settings" ALTER COLUMN "admin_email" SET DEFAULT 'adminglobalconsumerscoins@gmail.com';

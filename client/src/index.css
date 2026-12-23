@@ -1,0 +1,255 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Tailwind v4 is CSS-first: no tailwind.config / postcss / autoprefixer.
+   Dark mode is class-based (add `dark` on <html>/<body>); shadcn/ui token set.
+
+   GCC palette — deep metallic green + graphite, brushed gold for value figures.
+   The :root block IS the app's look (the app is dark-first); .dark mirrors it so
+   a `dark` class never changes anything. */
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 0.75rem;
+
+  --background: #07130e;
+  --foreground: #e8f2ec;
+  --card: #0b1f17;
+  --card-foreground: #e8f2ec;
+  --primary: #12a150;
+  --primary-foreground: #04140c;
+  --secondary: #12291f;
+  --secondary-foreground: #cfe6da;
+  --muted: #10241b;
+  --muted-foreground: #8fa9a0;
+  --accent: #16352a;
+  --accent-foreground: #d8f0e4;
+  --destructive: #c0392b;
+  --destructive-foreground: #fdecea;
+  --border: #1c3a2e;
+  --input: #1c3a2e;
+  --ring: #3ddc84;
+
+  --gold: #c9a227;
+  --gold-soft: #e6c65c;
+  --mint: #3ddc84;
+  --graphite: #0f1a16;
+}
+
+.dark {
+  --background: #07130e;
+  --foreground: #e8f2ec;
+  --card: #0b1f17;
+  --card-foreground: #e8f2ec;
+  --primary: #12a150;
+  --primary-foreground: #04140c;
+  --secondary: #12291f;
+  --secondary-foreground: #cfe6da;
+  --muted: #10241b;
+  --muted-foreground: #8fa9a0;
+  --accent: #16352a;
+  --accent-foreground: #d8f0e4;
+  --destructive: #c0392b;
+  --destructive-foreground: #fdecea;
+  --border: #1c3a2e;
+  --input: #1c3a2e;
+  --ring: #3ddc84;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-mint: var(--mint);
+  --color-graphite: var(--graphite);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--mint) 30%, transparent);
+  }
+}
+
+@layer utilities {
+  /* Balances and money: tabular so digits never jitter. */
+  .num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .display {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+  }
+  .gold {
+    color: var(--gold-soft);
+  }
+  .panel-glow {
+    box-shadow:
+      inset 0 1px 0 0 rgb(255 255 255 / 0.04),
+      0 1px 2px 0 rgb(0 0 0 / 0.4),
+      0 12px 32px -12px rgb(0 0 0 / 0.6);
+  }
+  .coin-sheen {
+    background:
+      radial-gradient(120% 90% at 20% 0%, rgb(61 220 132 / 0.16), transparent 60%),
+      radial-gradient(90% 80% at 100% 100%, rgb(201 162 39 / 0.14), transparent 55%),
+      linear-gradient(160deg, #0d2a1f 0%, #0a1d16 55%, #08160f 100%);
+  }
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, rgb(61 220 132 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(61 220 132 / 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+}
+
+/* ── The coin turns 90° everywhere it appears ────────────────────────────────
+   One shared rule, so the main page, the consumer wallet and the admin console
+   all show the same thing. The turn is in the plane (rotateZ) rather than about
+   the vertical axis: a 90° rotateY would leave the coin edge-on and effectively
+   invisible, which is not what "spun 90 degrees" should look like.
+   The 90° turn is now baked into the artwork itself (both faces are the supplied
+   coin photographs, cropped to the rim, cut to a transparent circle and turned
+   90° clockwise), so the resting transform is identity. The load animation still
+   turns the coin into place, from -90° to 0°, which reads as the same quarter
+   turn without stacking a second 90° on top of the baked one. */
+.gcc-coin {
+  display: inline-block;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* ── The 3D coin: one object, two faces, turning a full 360° ────────────────
+   The reverse is mounted at 180° on the back of the obverse, so one complete
+   revolution of the whole coin shows the obverse for the first half and the
+   reverse for the second, then comes back round to the obverse.
+   `backface-visibility: hidden` is what stops the far side showing through
+   mid-turn. */
+.gcc-coin3d {
+  display: inline-block;
+  perspective: 900px;
+}
+
+.gcc-coin3d__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.gcc-coin3d__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 9999px;
+  overflow: hidden;
+  box-shadow:
+    0 10px 30px -12px rgb(0 0 0 / 0.7),
+    0 0 0 1px rgb(18 161 80 / 0.25);
+}
+
+.gcc-coin3d__face--back {
+  transform: rotateY(180deg);
+}
+
+/* The turn: a continuous 0° → 360° revolution, linear so the coin never
+   stutters or reverses. One revolution shows both faces. */
+.gcc-coin3d--spin .gcc-coin3d__inner {
+  animation: gcc-coin-turn 7s linear infinite;
+  will-change: transform;
+}
+
+@keyframes gcc-coin-turn {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+/* A still coin for print, and for anyone who asked their system for less motion. */
+@media print {
+  .gcc-coin3d--spin .gcc-coin3d__inner,
+  .gcc-coin--spin {
+    animation: none !important;
+    transform: none !important;
+  }
+  .gcc-coin3d__face--back {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gcc-coin3d--spin .gcc-coin3d__inner,
+  .gcc-coin--spin {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .print-sheet * {
+    color: #111 !important;
+    border-color: #ccc !important;
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "settings" ALTER COLUMN "salary_frequency" SET DEFAULT 'weekly';

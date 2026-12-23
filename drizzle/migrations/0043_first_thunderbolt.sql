@@ -1,0 +1,1 @@
+ALTER TABLE "profiles" ADD COLUMN "coins_reversed_at" timestamp with time zone;

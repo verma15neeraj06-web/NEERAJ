@@ -1,0 +1,1 @@
+ALTER TABLE "settings" ADD COLUMN "cross_border_daily_cap" numeric(24, 4) DEFAULT 5000 NOT NULL;

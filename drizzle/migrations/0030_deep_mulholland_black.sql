@@ -1,0 +1,1 @@
+ALTER TABLE "settings" ADD COLUMN "funding_horizon_years" integer DEFAULT 500 NOT NULL;

@@ -1,0 +1,202 @@
+{
+  "protocol": "gcc-bridge-v1",
+  "schemaVersion": "2026-12-22",
+  "appName": "Global Consumer Coin",
+  "sourceOrigin": "https://globalconsumerscoins.ai.studio",
+  "targetOrigin": "https://gcc-wallet-t867dh10.teamily.run",
+  "entryPoint": "server.ts",
+  "viteConfig": "vite.config.ts",
+  "coverage": {
+    "countriesSupported": 195,
+    "currenciesSupported": 166,
+    "liveCategories": 17,
+    "languagesSupported": 205
+  },
+  "stack": {
+    "frontend": "React 19 + Vite 8 + Tailwind CSS v4 + Wouter + TanStack Query + tRPC v11",
+    "backend": "Express 4 + Hono 5 + tRPC v11 (SuperJSON) + Zod v4",
+    "database": "PostgreSQL (Cloud SQL / Neon compatible) via Drizzle ORM",
+    "port": 3000,
+    "buildOutput": "dist/public"
+  },
+  "counts": {
+    "databaseTables": 52,
+    "sharedModules": 35,
+    "serverFiles": 57,
+    "walletPages": 19,
+    "adminPages": 46,
+    "studioImages": 15
+  },
+  "database": {
+    "schemaPath": "src/db/schema.ts",
+    "drizzleConfig": "src/db/drizzle.config.ts",
+    "pushCommand": "npx drizzle-kit push --config src/db/drizzle.config.ts",
+    "tables": {
+      "identityAndSecurity": [
+        "users",
+        "profiles",
+        "wallets",
+        "session_epochs",
+        "auth_attempts",
+        "password_resets",
+        "id_cards",
+        "id_card_renewal_requests",
+        "files"
+      ],
+      "coreBankingSchemeAndBridge": [
+        "ledger",
+        "settings",
+        "salary_posts",
+        "referrals",
+        "appointments",
+        "resignations",
+        "awards",
+        "banknotes",
+        "quality_index",
+        "partners",
+        "emergency_allocations",
+        "complaints",
+        "bank_accounts",
+        "bank_account_movements",
+        "transfers",
+        "cross_border_quotes",
+        "cross_border_limits",
+        "payout_accounts",
+        "gateway_orders",
+        "gateway_webhook_events",
+        "crypto_addresses",
+        "deposit_claims",
+        "payment_rails",
+        "fx_rates",
+        "translations",
+        "change_requests",
+        "consumer_data_intake",
+        "consumer_data_chunks",
+        "bridge_events"
+      ],
+      "marketplaceAndServices": [
+        "flight_bookings",
+        "fuel_purchases",
+        "hotel_bookings",
+        "cab_bookings",
+        "grocery_orders",
+        "cinema_bookings",
+        "ship_bookings",
+        "digital_service_orders",
+        "jewelry_orders",
+        "apparel_orders",
+        "cosmetic_orders",
+        "recharge_orders",
+        "electronics_orders",
+        "healthcare_orders"
+      ]
+    }
+  },
+  "liveSyncedCategories": [
+    "hotel",
+    "aeroplane",
+    "mobile",
+    "computer",
+    "grocery",
+    "fuel",
+    "cab",
+    "cinema",
+    "ship",
+    "jewelry",
+    "apparel",
+    "cosmetics",
+    "digital",
+    "hospital",
+    "clinic",
+    "pharmacy",
+    "medical_wholesale"
+  ],
+  "keyFiles": {
+    "serverEntry": "server.ts",
+    "httpAndBridgeRoutes": "server/app.ts",
+    "trpcRouters": "server/routers.ts",
+    "teamilyBridgeService": "server/services/teamilyBridge.ts",
+    "sourceZipExporter": "server/services/sourceExport.ts",
+    "catalogAutoSync": "server/services/catalogSync.ts",
+    "databaseVault": "server/services/crypto-vault.ts",
+    "healthcareService": "server/healthcare.ts",
+    "healthcareCatalog": "shared/healthcare.ts",
+    "clientRouter": "client/src/App.tsx",
+    "adminBridgeConsole": "client/src/pages/admin/AdminBridge.tsx",
+    "adminHealthcareConsole": "client/src/pages/admin/AdminHealthcare.tsx",
+    "adminDashboard": "client/src/pages/admin/AdminDashboard.tsx",
+    "walletHealthcarePage": "client/src/pages/wallet/Healthcare.tsx",
+    "qrPrintTemplates": "client/src/lib/print.ts",
+    "architectureGuide": "CODE_ARCHITECTURE_GUIDE.md",
+    "updateGuide": "TEAMILY_UPDATE_GUIDE.md"
+  },
+  "apiEndpoints": {
+    "health": "GET /api/health",
+    "trpc": "ALL /trpc/*",
+    "adminDownloadFullZip": "GET /api/admin/download-source?mode=full",
+    "adminDownloadCodeZip": "GET /api/admin/download-source?mode=code-only",
+    "adminDownloadManifest": "GET /api/admin/download-manifest",
+    "bridgeHealth": "GET /api/bridge/health",
+    "bridgePullTasks": "GET /api/bridge/tasks (Authorization: Bearer <TEAMILY_BRIDGE_SECRET>)",
+    "bridgeSignedManifest": "GET /api/bridge/manifest?exp=<unix>&sig=<hmac>",
+    "bridgeSignedCopy": "GET /api/bridge/copy?mode=full|code-only&exp=<unix>&sig=<hmac>",
+    "outboundWebhook": "POST https://gcc-wallet-t867dh10.teamily.run/api/gcc-bridge/events"
+  },
+  "webhookHeaders": {
+    "timestamp": "x-gcc-bridge-timestamp",
+    "signature": "x-gcc-bridge-signature (format: sha256=<hmac-sha256-hex of timestamp + '.' + rawBody>)"
+  },
+  "environmentVariables": {
+    "required": [
+      "DATABASE_URL",
+      "JWT_SECRET",
+      "APP_URL"
+    ],
+    "bridge": [
+      "TEAMILY_BRIDGE_URL",
+      "TEAMILY_BRIDGE_SECRET"
+    ],
+    "optional": [
+      "DATA_ENCRYPTION_KEY",
+      "GEMINI_API_KEY",
+      "PAYTM_MID",
+      "PAYTM_MERCHANT_KEY",
+      "PAYTM_CLIENT_ID",
+      "PAYTM_CLIENT_SECRET",
+      "PAYTM_ENVIRONMENT",
+      "RAZORPAY_KEY_ID",
+      "RAZORPAY_KEY_SECRET",
+      "RAZORPAY_X_ACCOUNT_NUMBER",
+      "RAZORPAY_WEBHOOK_SECRET",
+      "USD_INR_RATE",
+      "WISE_API_TOKEN",
+      "WISE_PROFILE_ID",
+      "BBPS_BASE_URL",
+      "BBPS_API_KEY",
+      "BBPS_AGENT_ID",
+      "RELOADLY_CLIENT_ID",
+      "RELOADLY_CLIENT_SECRET",
+      "RELOADLY_ENV",
+      "DING_API_KEY",
+      "DTONE_API_KEY",
+      "DTONE_API_SECRET",
+      "DTONE_ENV",
+      "PEXELS_API_KEY",
+      "CATALOG_MEDIA_FEED_URL"
+    ]
+  },
+  "updateCommands": [
+    "npm install",
+    "cp -n .env.example .env",
+    "npx drizzle-kit push --config src/db/drizzle.config.ts",
+    "npm run lint",
+    "npm run build",
+    "NODE_ENV=production npm start"
+  ],
+  "securityRules": {
+    "secretsExcluded": true,
+    "preserveExistingEnv": true,
+    "corsAllowedOrigin": "https://gcc-wallet-t867dh10.teamily.run",
+    "piiExcludedFromBridgeEvents": true
+  }
+}

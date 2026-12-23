@@ -1,0 +1,1 @@
+ALTER TABLE "transfers" ADD COLUMN "gateway_ref" text;

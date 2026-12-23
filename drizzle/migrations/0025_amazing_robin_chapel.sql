@@ -1,0 +1,2 @@
+ALTER TABLE "settings" ADD COLUMN "distribution_interval_minutes" integer DEFAULT 60 NOT NULL;--> statement-breakpoint
+ALTER TABLE "settings" ADD COLUMN "last_distribution_at" timestamp with time zone;

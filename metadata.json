@@ -1,0 +1,6 @@
+{
+  "name": "Global Consumer Coin",
+  "description": "Global Consumer Coin (globalconsumerscoins.com) — international banking wallet, flights, fuel, hotels, cabs, groceries, cinemas, sea ships, Google services, jewelry, apparel, cosmetics, mobile/DTH recharge, phones/laptops/PCs, and hospitals, clinics, medical stores & wholesale medical agencies across 195 countries in 205 languages.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

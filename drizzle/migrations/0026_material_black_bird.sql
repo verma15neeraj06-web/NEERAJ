@@ -1,0 +1,1 @@
+ALTER TABLE "wallets" ADD COLUMN "last_pension_at" timestamp with time zone DEFAULT now() NOT NULL;

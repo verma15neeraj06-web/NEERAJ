@@ -1,0 +1,2 @@
+ALTER TABLE "settings" ADD COLUMN "support_email" text DEFAULT 'support@globalconsumercoin.com' NOT NULL;--> statement-breakpoint
+ALTER TABLE "settings" ADD COLUMN "admin_email" text DEFAULT 'admin@globalconsumercoin.com' NOT NULL;
